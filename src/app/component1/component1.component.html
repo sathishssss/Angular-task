@@ -1,0 +1,263 @@
+<div class="container">
+  <div class="form-card" [formGroup]="requestForm">
+
+    <div class="header-row">
+      <div class="title-container">
+        <div class="logo-container">
+          <span class="material-symbols-outlined logo-icon">layers</span>
+        </div>
+        <h2 class="main-title">Material <span class="blue-text">| Material Request</span></h2>
+      </div>
+      <button class="btn-list" (click)="onListClick()">
+        <span class="material-symbols-outlined btn-icon">list</span>
+        List
+      </button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field-group">
+        <label>Request No</label>
+        <input type="text" class="styled-input" formControlName="requestNo"
+          [class.has-error]="requestForm.get('requestNo')?.touched && requestForm.get('requestNo')?.invalid" />
+        <div *ngIf="requestForm.get('requestNo')?.touched && requestForm.get('requestNo')?.invalid"
+          class="error-message">
+          Request No is required.
+        </div>
+      </div>
+
+      <div class="form-field-group">
+        <label>Request Type <span class="required-star">*</span></label>
+        <select class="styled-select" formControlName="requestType"
+          [class.has-error]="requestForm.get('requestType')?.touched && requestForm.get('requestType')?.invalid">
+          <option value="" disabled selected>--Select--</option>
+          <option *ngFor="let type of requestTypes" [value]="type">{{ type }}</option>
+        </select>
+        <div *ngIf="requestForm.get('requestType')?.touched && requestForm.get('requestType')?.invalid"
+          class="error-message">
+          Request Type is required.
+        </div>
+      </div>
+
+      <div class="form-field-group">
+        <label>Project Name <span class="required-star">*</span></label>
+        <select class="styled-select" formControlName="projectName"
+          [class.has-error]="requestForm.get('projectName')?.touched && requestForm.get('projectName')?.invalid">
+          <option value="" disabled selected>--Select--</option>
+          <option *ngFor="let p of projects" [value]="p">{{ p }}</option>
+        </select>
+        <div *ngIf="requestForm.get('projectName')?.touched && requestForm.get('projectName')?.invalid"
+          class="error-message">
+          Project Name is required.
+        </div>
+      </div>
+
+      <div class="form-field-group">
+        <label>Site Name <span class="required-star">*</span></label>
+        <select class="styled-select" formControlName="siteName"
+          [class.has-error]="requestForm.get('siteName')?.touched && requestForm.get('siteName')?.invalid">
+          <option value="" disabled selected>--Select--</option>
+          <option *ngFor="let s of sites" [value]="s">{{ s }}</option>
+        </select>
+        <div *ngIf="requestForm.get('siteName')?.touched && requestForm.get('siteName')?.invalid" class="error-message">
+          Site Name is required.
+        </div>
+      </div>
+
+      <div class="form-field-group">
+        <label>Request Date</label>
+        <div class="datepicker-input-container">
+          <input type="text" class="styled-input" [matDatepicker]="reqDatePicker" formControlName="requestDate"
+            [class.has-error]="requestForm.get('requestDate')?.touched && requestForm.get('requestDate')?.invalid" />
+          <button type="button" class="datepicker-toggle-btn" (click)="reqDatePicker.open()">
+            <span class="material-symbols-outlined btn-icon">calendar_today</span>
+          </button>
+          <mat-datepicker #reqDatePicker></mat-datepicker>
+        </div>
+        <div *ngIf="requestForm.get('requestDate')?.touched && requestForm.get('requestDate')?.invalid"
+          class="error-message">
+          Invalid request date.
+        </div>
+      </div>
+
+      <div class="form-field-group">
+        <label>Due Date</label>
+        <div class="datepicker-input-container">
+          <input type="text" class="styled-input" [matDatepicker]="dueDatePicker" formControlName="dueDate"
+            [class.has-error]="requestForm.get('dueDate')?.touched && requestForm.get('dueDate')?.invalid" />
+          <button type="button" class="datepicker-toggle-btn" (click)="dueDatePicker.open()">
+            <span class="material-symbols-outlined btn-icon">calendar_today</span>
+          </button>
+          <mat-datepicker #dueDatePicker></mat-datepicker>
+        </div>
+        <div *ngIf="requestForm.get('dueDate')?.touched && requestForm.get('dueDate')?.invalid" class="error-message">
+          Invalid due date.
+        </div>
+      </div>
+
+      <div class="form-field-group">
+        <label>Sub Head Name</label>
+        <select class="styled-select" formControlName="subHeadName">
+          <option value="" selected>--Select--</option>
+          <option *ngFor="let sh of subHeads" [value]="sh">{{ sh }}</option>
+        </select>
+      </div>
+
+      <div class="grid-action-container">
+        <button class="btn-material" (click)="onMaterialBtnClick()">
+          <span class="material-symbols-outlined btn-icon">inventory_2</span>
+          Material
+        </button>
+      </div>
+    </div>
+
+    <div class="inline-item-section" [formGroup]="itemForm">
+      <div class="inline-form-row">
+        <div class="col-material-select">
+          <label>Material Name <span class="required-star">*</span></label>
+          <div class="select-with-add">
+            <select class="styled-select" formControlName="materialName" (change)="onMaterialSelected($event.target)"
+              [class.has-error]="itemForm.get('materialName')?.touched && itemForm.get('materialName')?.invalid">
+              <option value="" disabled selected>--Select--</option>
+              <option *ngFor="let m of mockMaterials" [value]="m.name">{{ m.name }}</option>
+            </select>
+            <button class="btn-add-option" type="button" (click)="onAddNewMaterialOption()">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div *ngIf="itemForm.get('materialName')?.touched && itemForm.get('materialName')?.invalid"
+            class="error-message">
+            Required.
+          </div>
+        </div>
+
+        <div class="col-description">
+          <label>Description</label>
+          <input type="text" class="styled-input" formControlName="description" readonly />
+        </div>
+
+        <div class="col-small">
+          <label>Unit</label>
+          <input type="text" class="styled-input text-center" formControlName="unit" readonly />
+        </div>
+
+        <div class="col-small">
+          <label>Stock Qty</label>
+          <input type="text" class="styled-input text-right" [value]="itemForm.get('stockQty')?.value | number:'1.2-2'"
+            readonly />
+        </div>
+
+        <div class="col-small">
+          <label>Qty <span class="required-star">*</span></label>
+          <input type="number" class="styled-input text-right" formControlName="qty" step="0.01"
+            [class.has-error]="itemForm.get('qty')?.touched && itemForm.get('qty')?.invalid" />
+          <div *ngIf="itemForm.get('qty')?.touched && itemForm.get('qty')?.invalid" class="error-message">
+            Must be > 0.
+          </div>
+        </div>
+
+        <div class="col-remarks">
+          <label>Remarks</label>
+          <input type="text" class="styled-input" formControlName="remarks" />
+        </div>
+
+        <div class="col-actions">
+          <button class="btn-add-item" type="button" (click)="addItem()" title="Add Material to Table">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+          <button class="btn-clear-item" type="button" (click)="clearItemForm()" title="Reset Item Form">
+            <span class="material-symbols-outlined">mop</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+
+        <ng-container matColumnDef="sNo">
+          <th mat-header-cell *matHeaderCellDef class="text-center" style="width: 70px;"> S.No </th>
+          <td mat-cell *matCellDef="let element; let i = index" class="text-center">
+            {{ pageIndex * pageSize + i + 1 }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="itemName">
+          <th mat-header-cell *matHeaderCellDef> Item Name </th>
+          <td mat-cell *matCellDef="let element"> {{ element.value.itemName }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="unit">
+          <th mat-header-cell *matHeaderCellDef class="text-center" style="width: 100px;"> Unit </th>
+          <td mat-cell *matCellDef="let element" class="text-center"> {{ element.value.unit }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef> Description </th>
+          <td mat-cell *matCellDef="let element"> {{ element.value.description }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="stockQty">
+          <th mat-header-cell *matHeaderCellDef class="text-right" style="width: 120px;"> Stock Qty </th>
+          <td mat-cell *matCellDef="let element" class="text-right"> {{ element.value.stockQty | number:'1.2-2' }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="qty">
+          <th mat-header-cell *matHeaderCellDef class="text-right" style="width: 120px;"> Qty </th>
+          <td mat-cell *matCellDef="let element" class="text-right" style="font-weight: 500; color: #0d6efd;">
+            {{ element.value.qty | number:'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="remarks">
+          <th mat-header-cell *matHeaderCellDef> Remarks </th>
+          <td mat-cell *matCellDef="let element"> {{ element.value.remarks }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef class="text-center" style="width: 90px;"> Action </th>
+          <td mat-cell *matCellDef="let element; let i = index" class="text-center">
+            <button class="btn-delete-row" (click)="deleteItem(i)" title="Remove Item">
+              <span class="material-symbols-outlined btn-icon">delete</span>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <div *ngIf="items.length === 0" class="empty-table-state">
+        <div class="empty-icon-container">
+          <span class="material-symbols-outlined empty-icon">folder_open</span>
+        </div>
+        <p class="empty-text">No materials added yet</p>
+      </div>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 20]" [length]="items.length" showFirstLastButtons></mat-paginator>
+    </div>
+
+    <div class="footer-row">
+      <div class="remarks-textarea-group">
+        <label>Remarks</label>
+        <textarea class="styled-textarea" formControlName="remarks" placeholder="Enter remarks"></textarea>
+      </div>
+
+      <div class="prepared-by-group">
+        <label>Prepared By</label>
+        <input type="text" class="styled-input" formControlName="preparedBy" readonly />
+      </div>
+    </div>
+
+    <div class="bottom-actions-row">
+      <button class="btn-clear-all" (click)="clearAll()">
+        <span class="material-symbols-outlined btn-icon">delete_sweep</span>
+        Clear
+      </button>
+      <button class="btn-save" (click)="saveForm()">
+        <span class="material-symbols-outlined btn-icon">save</span>
+        Save
+      </button>
+    </div>
+
+  </div>
+</div>
