@@ -44,7 +44,7 @@ export class Component1Component implements OnInit, AfterViewInit {
   requestForm!: FormGroup;
   itemForm!: FormGroup;
 
-  // Mock Dropdown Lists
+
   requestTypes = ['General Items', 'Special Items', 'Consumables', 'Capital Goods'];
   projects = ['Project Alpha', 'Project Beta', 'Project Gamma', 'Project Delta'];
   sites = ['Site A - North Wing', 'Site B - South Block', 'Site C - East Plaza', 'Site D - West Site'];
@@ -140,13 +140,13 @@ export class Component1Component implements OnInit, AfterViewInit {
 
     const val = this.itemForm.getRawValue();
 
-    //  if item already  FormArray
+   
     const existingIndex = this.items.controls.findIndex(
       ctrl => ctrl.get('itemName')?.value === val.materialName
     );
 
     if (existingIndex !== -1) {
-      // If it exists, update
+
       const existingGroup = this.items.at(existingIndex);
       const currentQty = Number(existingGroup.get('qty')?.value || 0);
       existingGroup.patchValue({
@@ -154,7 +154,7 @@ export class Component1Component implements OnInit, AfterViewInit {
         remarks: val.remarks !== '-' ? val.remarks : existingGroup.get('remarks')?.value
       });
     } else {
-      // Otherwise, add a new row group
+      
       const itemGroup = this.fb.group({
         itemName: [val.materialName, Validators.required],
         unit: [val.unit],
@@ -244,7 +244,7 @@ export class Component1Component implements OnInit, AfterViewInit {
       return;
     }
 
-    // Generate Excel
+  
     const formVal = this.requestForm.getRawValue();
 
     const excelData: any[][] = [
